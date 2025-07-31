@@ -1,6 +1,6 @@
 import "./style.css";
-
-const p = document.querySelector("p");
-p.textContent = "Webpack is Working.";
+import { getWeatherData } from "./modules/weatherApi.js";
 
 console.log("Webpack is working");
+
+getWeatherData("addis ababa");
