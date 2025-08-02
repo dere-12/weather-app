@@ -3,6 +3,11 @@
   box-sizing: border-box;
 }
 
+body {
+  font-family: sans-serif;
+  background-color: rgb(134, 233, 233);
+}
+
 header {
   border: 1px solid gray;
   display: flex;
@@ -21,4 +26,23 @@ header form input {
   margin-right: 1rem;
   border-radius: 4px;
   font-size: 1rem;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  height: calc(100vh - 64px);
+}
+
+main .container {
+  display: flex;
+  flex-direction: column;
+  width: 500px;
+  height: 400px;
+  border: 1px solid;
+  background-color: rgb(255, 255, 255);
+}
+
+.container .icon {
+  border: 1px solid green;
 }

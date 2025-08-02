@@ -8,7 +8,7 @@ async function getWeatherData(location) {
     }
 
     const responseJsonData = await response.json();
-    // console.log(responseJsonData);
+    console.log(responseJsonData);
 
     return responseJsonData;
   } catch (error) {
