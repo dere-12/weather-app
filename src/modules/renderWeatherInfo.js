@@ -12,24 +12,49 @@ function renderWeatherInfo(processedData) {
       </div>
       <div class="weather-info">
         <div>
-          <p>Location</p>
-          <span>Somewhere</span>
+          <p>Location: </p>
+          <span>${processedData.location}</span>
         </div>
         <div>
-          <p>Temp</p>
-          <span>In c or f</span>
+          <p>Temp: </p>
+          <span>${processedData.temp}</span>
         </div>
         <div>
-          <p>Humidity</p>
-          <span>In percent</span>
+          <p>Date: </p>
+          <span>${processedData.date}</span>
         </div>
         <div>
-          <p>Description</p>
-          <span>some texts</span>
+          <p>Humidity: </p>
+          <span>${processedData.humidity}</span>
+        </div>
+        <div>
+          <p>Wind Speed: </p>
+          <span>${processedData.windSpeed}</span>
+        </div>
+        <div>
+          <p>Condition: </p>
+          <span>${processedData.condition}</span>
+        </div>
+        <div>
+          <p>description: </p>
+          <span>${processedData.description}</span>
         </div>
       </div>
     </div>
   `;
 }
 
-export { renderWeatherInfo };
+async function setWeatherIcon(processedData) {
+  const iconCode = processedData.iconCode;
+  const iconElement = document.querySelector(".container .icon img");
+
+  try {
+    const iconModule = await import(`../icons/${iconCode}.svg`);
+    iconElement.src = iconModule.default;
+    iconElement.alt = `Weather icon for ${iconCode}`;
+  } catch (error) {
+    console.log(`Failed to load icon for code ${iconCode}: `, error);
+  }
+}
+
+export { renderWeatherInfo, setWeatherIcon };

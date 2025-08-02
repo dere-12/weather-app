@@ -8,7 +8,7 @@ import { renderWeatherInfo } from "./modules/renderWeatherInfo.js";
 
 console.log("Webpack is working");
 
-renderWeatherInfo();
+// renderWeatherInfo();
 
 // const testIcon = document.querySelector(".icon img");
 // testIcon.src = iconSvg;

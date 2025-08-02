@@ -1,6 +1,6 @@
 import { getWeatherData } from "./weatherApi.js";
 import { processWeatherData } from "./weatherDataProcessor.js";
-import { renderWeatherInfo } from "./renderWeatherInfo.js";
+import { renderWeatherInfo, setWeatherIcon } from "./renderWeatherInfo.js";
 
 const form = document.querySelector("header form");
 
@@ -20,15 +20,8 @@ form.addEventListener("submit", async (e) => {
     const resData = await getWeatherData(inputLocation);
     const processedData = processWeatherData(resData);
 
-    console.log(`
-  Country: ${processedData.country}
-  Temp Max: ${processedData.tempMax}
-  Temp Min: ${processedData.tempMin}
-  Humidity: ${processedData.humidity}
-  Description: ${processedData.description}
-  `);
-
-    renderWeatherInfo();
+    renderWeatherInfo(processedData);
+    setWeatherIcon(processedData);
   } catch (error) {
     console.log(error.message);
   }

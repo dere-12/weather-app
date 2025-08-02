@@ -1,11 +1,38 @@
-function processWeatherData(resJsonData) {
-  const country = resJsonData.resolvedAddress;
-  const tempMax = resJsonData.days[0].tempmax;
-  const tempMin = resJsonData.days[0].tempmin;
-  const humidity = resJsonData.days[0].humidity;
-  const description = resJsonData.days[0].description;
+import { fromUnixTime } from "date-fns";
+import { formatInTimeZone, toZonedTime } from "date-fns-tz";
 
-  return { country, tempMax, tempMin, humidity, description };
+function processWeatherData(resJsonData) {
+  const location = resJsonData.resolvedAddress;
+  const temp = resJsonData.currentConditions.temp;
+  const date = getFormattedDate(resJsonData.currentConditions.datetimeEpoch);
+  const humidity = resJsonData.currentConditions.humidity;
+  const windSpeed = resJsonData.currentConditions.windspeed;
+  const condition = resJsonData.currentConditions.conditions;
+  const description = resJsonData.description;
+  const iconCode = resJsonData.currentConditions.icon;
+
+  return {
+    location,
+    temp,
+    date,
+    humidity,
+    windSpeed,
+    condition,
+    description,
+    iconCode,
+  };
+}
+
+function getFormattedDate(datetimeEpoch) {
+  const now = new Date();
+  const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const formattedDate = formatInTimeZone(
+    now,
+    userTimeZone,
+    "MMM d, yyyy, h:mm a"
+  );
+
+  return formattedDate;
 }
 
 export { processWeatherData };
