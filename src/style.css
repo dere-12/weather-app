@@ -15,6 +15,11 @@ header {
   padding: 12px 2rem;
 }
 
+header > div {
+  width: 60px;
+  text-align: center;
+}
+
 header form {
   margin: 0 auto;
 }

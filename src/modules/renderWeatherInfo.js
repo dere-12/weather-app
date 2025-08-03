@@ -86,12 +86,13 @@ async function setBackgroundGif(processedData) {
 
   const iconCode = processedData.iconCode;
   const gifKeyword = gifKeyWordsSet[iconCode];
+  const body = document.querySelector("body");
 
   try {
     const gifUrl = await getGif(gifKeyword);
-    main.style.backgroundImage = `url("${gifUrl}")`;
-    main.style.backgroundSize = "cover";
-    main.style.backgroundRepeat = "no-repeat";
+    body.style.backgroundImage = `url("${gifUrl}")`;
+    body.style.backgroundSize = "cover";
+    body.style.backgroundRepeat = "no-repeat";
   } catch (error) {
     console.log("Failed to fetch GIF: ", error);
   }
