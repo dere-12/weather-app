@@ -4,7 +4,7 @@ import { formatInTimeZone, toZonedTime } from "date-fns-tz";
 function processWeatherData(resJsonData) {
   const location = resJsonData.resolvedAddress;
   const temp = resJsonData.currentConditions.temp;
-  const date = getFormattedDate(resJsonData.currentConditions.datetimeEpoch);
+  const date = getFormattedDate(resJsonData);
   const humidity = resJsonData.currentConditions.humidity;
   const windSpeed = resJsonData.currentConditions.windspeed;
   const condition = resJsonData.currentConditions.conditions;
@@ -23,12 +23,15 @@ function processWeatherData(resJsonData) {
   };
 }
 
-function getFormattedDate(datetimeEpoch) {
-  const now = new Date();
-  const userTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+function getFormattedDate(resJsonData) {
+  const datetimeEpoch = resJsonData.currentConditions.datetimeEpoch;
+  const timezone = resJsonData.timezone;
+
+  const dateObject = fromUnixTime(datetimeEpoch);
+
   const formattedDate = formatInTimeZone(
-    now,
-    userTimeZone,
+    dateObject,
+    timezone,
     "MMM d, yyyy, h:mm a"
   );
 
