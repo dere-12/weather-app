@@ -7,6 +7,8 @@ import {
 } from "./renderWeatherInfo.js";
 
 const form = document.querySelector("header form");
+const loadingSpinner = document.querySelector("#loading-spinner");
+const main = document.querySelector("main");
 
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -14,6 +16,8 @@ form.addEventListener("submit", async (e) => {
     .querySelector("form input")
     .value.trim()
     .toLowerCase();
+  loadingSpinner.style.display = "block";
+  main.innerHTML = "";
 
   if (inputLocation === "") {
     console.log("Location is not defined");
@@ -24,10 +28,13 @@ form.addEventListener("submit", async (e) => {
     const resData = await getWeatherData(inputLocation);
     const processedData = processWeatherData(resData);
 
+    loadingSpinner.style.display = "none";
+
     renderWeatherInfo(processedData);
     setBackgroundGif(processedData);
     setWeatherIcon(processedData);
   } catch (error) {
+    loadingSpinner.style.display = "none";
     console.log(error.message);
   }
 });

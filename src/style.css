@@ -6,6 +6,7 @@
 body {
   font-family: sans-serif;
   background-color: rgb(134, 233, 233);
+  position: relative;
 }
 
 header {
@@ -30,4 +31,12 @@ header form input {
   margin-right: 1rem;
   border-radius: 4px;
   font-size: 1rem;
+}
+
+#loading-spinner {
+  display: none;
+  font-size: 1.5rem;
+  position: absolute;
+  top: 8rem;
+  left: 36rem;
 }
