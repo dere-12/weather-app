@@ -52,7 +52,6 @@ header form button {
 }
 
 #loading-spinner {
-  display: block;
   font-size: 1.4rem;
   position: absolute;
   top: 8rem;
@@ -61,8 +60,23 @@ header form button {
   height: 40px;
   background-color: #000000;
   color: #ffffff;
-  display: flex;
+  display: none;
   justify-content: center;
   align-items: center;
   border-radius: 4px;
+}
+
+#error-message {
+  background-color: #160101;
+  color: #d3d1d1;
+  width: 500px;
+  height: 100px;
+  padding: 10px 0 5px 12px;
+  line-height: 1.5;
+  margin-top: 1.5rem;
+}
+
+#error-message .error-response {
+  color: #fa2626;
+  margin-bottom: 8px;
 }

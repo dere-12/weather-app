@@ -8,8 +8,8 @@ import iconSvg from "../testSvg.svg";
 
 console.log("Webpack is working");
 
-const testIcon = document.querySelector(".icon img");
-testIcon.src = iconSvg;
+// const testIcon = document.querySelector(".icon img");
+// testIcon.src = iconSvg;
 
 // renderWeatherInfo();
 

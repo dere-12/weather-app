@@ -13,6 +13,7 @@ async function getWeatherData(location) {
     return responseJsonData;
   } catch (error) {
     console.log(error.message);
+    return error.message;
   }
 }
 
