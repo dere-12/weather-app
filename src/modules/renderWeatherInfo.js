@@ -23,6 +23,9 @@ function renderWeatherInfo(processedData) {
               ? processedData.temp + " °C"
               : processedData.temp + " °F"
           }</span>
+          <button class="toggle-temp">${
+            processedData.useCelsius === "metric" ? "Show in °F" : "Show in °C"
+          }</button>
         </div>
         <div>
           <p>Date: </p>

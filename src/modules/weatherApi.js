@@ -1,4 +1,4 @@
-async function getWeatherData(location, inCelsius = true) {
+async function getWeatherData(location, inCelsius = false) {
   let useCelsius = inCelsius ? "metric" : "us";
   const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=${useCelsius}&key=WRNMJW4VAMPF88YNUYGKHYZ5D`;
 
