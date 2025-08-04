@@ -18,7 +18,11 @@ function renderWeatherInfo(processedData) {
         </div>
         <div>
           <p>Temp: </p>
-          <span>${processedData.temp}</span>
+          <span>${
+            processedData.useCelsius === "metric"
+              ? processedData.temp + " °C"
+              : processedData.temp + " °F"
+          }</span>
         </div>
         <div>
           <p>Date: </p>
@@ -26,11 +30,15 @@ function renderWeatherInfo(processedData) {
         </div>
         <div>
           <p>Humidity: </p>
-          <span>${processedData.humidity}</span>
+          <span>${Math.round(processedData.humidity)}%</span>
         </div>
         <div>
           <p>Wind Speed: </p>
-          <span>${processedData.windSpeed}</span>
+          <span>${
+            processedData.useCelsius === "metric"
+              ? processedData.windSpeed + " km/h"
+              : processedData.windSpeed + " mph"
+          }</span>
         </div>
         <div>
           <p>Condition: </p>

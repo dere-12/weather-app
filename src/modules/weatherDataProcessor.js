@@ -1,7 +1,10 @@
 import { fromUnixTime } from "date-fns";
 import { formatInTimeZone, toZonedTime } from "date-fns-tz";
 
-function processWeatherData(resJsonData) {
+function processWeatherData(resData) {
+  const resJsonData = resData.responseJsonData;
+  const useCelsius = resData.useCelsius;
+
   const location = resJsonData.resolvedAddress;
   const temp = resJsonData.currentConditions.temp;
   const date = getFormattedDate(resJsonData);
@@ -20,6 +23,7 @@ function processWeatherData(resJsonData) {
     condition,
     description,
     iconCode,
+    useCelsius,
   };
 }
 

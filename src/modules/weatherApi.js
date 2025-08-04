@@ -1,5 +1,6 @@
-async function getWeatherData(location) {
-  const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?key=WRNMJW4VAMPF88YNUYGKHYZ5D`;
+async function getWeatherData(location, inCelsius = true) {
+  let useCelsius = inCelsius ? "metric" : "us";
+  const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=${useCelsius}&key=WRNMJW4VAMPF88YNUYGKHYZ5D`;
 
   try {
     const response = await fetch(url);
@@ -10,7 +11,7 @@ async function getWeatherData(location) {
     const responseJsonData = await response.json();
     console.log(responseJsonData);
 
-    return responseJsonData;
+    return { responseJsonData, useCelsius };
   } catch (error) {
     console.log(error.message);
     return error.message;
