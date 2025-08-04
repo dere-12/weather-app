@@ -3,15 +3,16 @@ import "./modules/formEvent.js";
 import { getWeatherData } from "./modules/weatherApi.js";
 import { processWeatherData } from "./modules/weatherDataProcessor.js";
 import { renderWeatherInfo } from "./modules/renderWeatherInfo.js";
-// import iconSvg from "./icons/rain-snow-showers-day.svg";
+import iconSvg from "../testSvg.svg";
 // import rainGif from "./icons/Raining Hanna Barbera GIF by Warner Archive.gif";
 
 console.log("Webpack is working");
 
+const testIcon = document.querySelector(".icon img");
+testIcon.src = iconSvg;
+
 // renderWeatherInfo();
 
-// const testIcon = document.querySelector(".icon img");
-// testIcon.src = iconSvg;
 // const testGif = document.querySelector("main");
 // testGif.style.backgroundImage = `url("${rainGif}")`;
 // testGif.style.backgroundSize = "cover";

@@ -9,7 +9,7 @@ function renderWeatherInfo(processedData) {
   main.innerHTML = `
     <div class="container">
       <div class="icon">
-        <img src="${sampleIcon}" alt="icon" width="500px" height="200px" />
+        <img src="${sampleIcon}" alt="icon" width="400px" height="160px" />
       </div>
       <div class="weather-info">
         <div>
@@ -37,8 +37,8 @@ function renderWeatherInfo(processedData) {
           <span>${processedData.condition}</span>
         </div>
         <div>
-          <p>description: </p>
-          <span>${processedData.description}</span>
+          <p>Description: </p>
+          <span id="desc-span">${processedData.description}</span>
         </div>
       </div>
     </div>
