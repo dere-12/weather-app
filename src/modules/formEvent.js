@@ -5,6 +5,7 @@ import {
   setWeatherIcon,
   setBackgroundGif,
 } from "./renderWeatherInfo.js";
+import { setEventToToggleTempBtn } from "./toggleTempBtnEvent.js";
 
 const form = document.querySelector("header form");
 const loadingSpinner = document.querySelector("#loading-spinner");
@@ -41,6 +42,7 @@ form.addEventListener("submit", async (e) => {
     loadingSpinner.style.display = "none";
 
     renderWeatherInfo(processedData);
+    setEventToToggleTempBtn();
     setBackgroundGif(processedData);
     setWeatherIcon(processedData);
   } catch (error) {
