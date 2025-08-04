@@ -10,8 +10,9 @@ body {
 }
 
 header {
-  border: 1px solid gray;
+  border-bottom: 1px solid #ffffff;
   display: flex;
+  gap: 1rem;
   align-items: center;
   padding: 12px 2rem;
 }
@@ -19,6 +20,9 @@ header {
 header > div {
   width: 60px;
   text-align: center;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
 }
 
 header form {
@@ -29,8 +33,22 @@ header form input {
   width: 400px;
   padding: 8px;
   margin-right: 1rem;
-  border-radius: 4px;
+  border-radius: 3px;
   font-size: 1rem;
+  border: none;
+  outline: none;
+}
+
+header form button {
+  padding: 9px 1rem;
+  border-radius: 3px;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  color: #ffffff;
+  background-color: #000000;
+  cursor: pointer;
 }
 
 #loading-spinner {
