@@ -6,21 +6,25 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "webpack serve --open --config webpack.dev.js",
-    "build": "webpack --config webpack.prod.js"
+    "build": "webpack --config webpack.prod.js",
+    "deploy": "gh-pages -d dist"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dere-12/weather-app.git"
   },
-  "keywords": [],
+  "keywords": [
+    "weather app"
+  ],
   "author": "",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/dere-12/weather-app/issues"
   },
-  "homepage": "https://github.com/dere-12/weather-app#readme",
+  "homepage": "https://github.com/dere-12/weather-app/",
   "devDependencies": {
     "css-loader": "^7.1.2",
+    "gh-pages": "^6.3.0",
     "html-webpack-plugin": "^5.6.3",
     "style-loader": "^4.0.0",
     "webpack": "^5.101.0",
