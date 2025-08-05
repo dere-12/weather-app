@@ -2,45 +2,46 @@ import "./style.css";
 import "./modules/formEvent.js";
 import { getWeatherData } from "./modules/weatherApi.js";
 import { processWeatherData } from "./modules/weatherDataProcessor.js";
-import { renderWeatherInfo } from "./modules/renderWeatherInfo.js";
-import iconSvg from "../testSvg.svg";
-// import rainGif from "./icons/Raining Hanna Barbera GIF by Warner Archive.gif";
+import {
+  renderWeatherInfo,
+  setWeatherIcon,
+  setBackgroundGif,
+} from "./modules/renderWeatherInfo.js";
+import { setEventToToggleTempBtn } from "./modules/toggleTempBtnEvent.js";
 
 console.log("Webpack is working");
 
-// const testIcon = document.querySelector(".icon img");
-// testIcon.src = iconSvg;
+const loadingSpinner = document.querySelector("#loading-spinner");
+const main = document.querySelector("main");
+const formInput = document.querySelector("form input");
 
-// renderWeatherInfo();
+loadingSpinner.style.display = "flex";
+main.innerHTML = "";
 
-// const testGif = document.querySelector("main");
-// testGif.style.backgroundImage = `url("${rainGif}")`;
-// testGif.style.backgroundSize = "cover";
-// testGif.style.backgroundRepeat = "no-repeat";
+try {
+  const defaultLocation = "addis ababa";
+  formInput.value = defaultLocation;
+  const resData = await getWeatherData(defaultLocation);
+  if (!resData || typeof resData === "string") {
+    throw new Error(resData);
+  }
+  const processedData = processWeatherData(resData);
 
-// const submitBtn = document.querySelector("form button");
+  loadingSpinner.style.display = "none";
 
-// nb: addEventListener on form element instead.
-// submitBtn.addEventListener("click", async (e) => {
-//   e.preventDefault();
-//   const inputLocation = document
-//     .querySelector("form input")
-//     .value.trim()
-//     .toLowerCase();
-
-//   if (inputLocation === "") {
-//     console.log("Location is not defined");
-//     return;
-//   }
-
-//   const resData = await getWeatherData(inputLocation);
-//   const processedData = processWeatherData(resData);
-
-//   console.log(`
-//   Country: ${processedData.country}
-//   Temp Max: ${processedData.tempMax}
-//   Temp Min: ${processedData.tempMin}
-//   Humidity: ${processedData.humidity}
-//   Description: ${processedData.description}
-//   `);
-// });
+  renderWeatherInfo(processedData);
+  setEventToToggleTempBtn();
+  setBackgroundGif(processedData);
+  setWeatherIcon(processedData);
+} catch (error) {
+  loadingSpinner.style.display = "none";
+  document.querySelector("body").style.backgroundImage = "none";
+  main.innerHTML = `
+    <div id="error-message">
+      <p>Error occurred while fetching weather information:</p>
+      <p class="error-response">${error.message}</p>
+      <p>If the problem persist check your internet connections and try again.</p>
+      <p>For More: console</p>
+    </div>`;
+  console.log(error.message);
+}
