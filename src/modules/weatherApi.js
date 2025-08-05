@@ -1,15 +1,23 @@
+import { getResolvedLocationName } from "./resolveLocationApi.js";
+
 async function getWeatherData(location, inCelsius = false) {
   let useCelsius = inCelsius ? "metric" : "us";
-  const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${location}?unitGroup=${useCelsius}&key=WRNMJW4VAMPF88YNUYGKHYZ5D`;
 
   try {
+    const resolvedLocation = await getResolvedLocationName(location);
+    if (typeof resolvedLocation !== "string") {
+      throw new Error(resolvedLocation);
+    }
+
+    const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${resolvedLocation}?unitGroup=${useCelsius}&key=S2T6QCDWBUWLV49U7LN3TMYX7`;
+
     const response = await fetch(url);
     if (!response.ok) {
-      throw new Error(`Response Status Code: ${response.status}`);
+      throw new Error(`Err VC. Response Status Code: ${response.status}`);
     }
 
     const responseJsonData = await response.json();
-    console.log(responseJsonData);
+    console.log(responseJsonData); // debugging
 
     return { responseJsonData, useCelsius };
   } catch (error) {

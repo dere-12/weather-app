@@ -53,6 +53,7 @@ form.addEventListener("submit", async (e) => {
       <p>Error occurred while fetching weather information:</p>
       <p class="error-response">${error.message}</p>
       <p>If the problem persist check your internet connections and try again.</p>
+      <p>For More: console</p>
     </div>`;
     console.log(error.message);
   }
