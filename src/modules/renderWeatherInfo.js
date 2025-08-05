@@ -1,5 +1,4 @@
 import "./weatherInfoStyle.css";
-import sampleIcon from "../icons/rain-snow-showers-day.svg";
 import { getGif } from "./gifApi.js";
 
 const main = document.querySelector("main");
@@ -9,7 +8,7 @@ function renderWeatherInfo(processedData) {
   main.innerHTML = `
     <div class="container">
       <div class="icon">
-        <img src="${sampleIcon}" alt="icon" width="400px" height="160px" />
+        <img src="" alt="" width="400px" height="160px" />
       </div>
       <div class="weather-info">
         <div>

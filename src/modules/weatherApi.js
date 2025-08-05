@@ -17,7 +17,6 @@ async function getWeatherData(location, inCelsius = false) {
     }
 
     const responseJsonData = await response.json();
-    console.log(responseJsonData); // debugging
 
     return { responseJsonData, useCelsius };
   } catch (error) {

@@ -9,7 +9,6 @@ import {
 function setEventToToggleTempBtn() {
   const toggleBtn = document.querySelector(".toggle-temp");
   toggleBtn.addEventListener("click", async (e) => {
-    console.log("temp toggler text content = " + e.target.textContent);
     const inCelsius = e.target.textContent === "Show in °C" ? true : false;
     const loadingSpinner = document.querySelector("#loading-spinner");
     const main = document.querySelector("main");

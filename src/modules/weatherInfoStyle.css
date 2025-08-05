@@ -9,7 +9,6 @@ main .container {
   flex-direction: column;
   width: 500px;
   height: 500px;
-  /* border: 1px solid red; */
   background-color: #000000;
   color: #ffffff;
   margin-top: 1.2rem;
@@ -18,7 +17,6 @@ main .container {
 }
 
 .container .icon {
-  /* border: 1px solid green; */
   width: 500px;
   height: 200px;
   display: flex;
@@ -27,12 +25,6 @@ main .container {
   background-color: #122a4d;
   border-radius: 8px 8px 0 0;
 }
-
-/* .container .icon img {
-  filter: invert(1);
-  border: 1px solid red;
-  background-color: #181b1f;
-} */
 
 .weather-info {
   display: flex;
