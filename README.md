@@ -32,7 +32,7 @@ Try the app online: [Live Demo](https://dere-12.github.io/weather-app/)
 
 ## API Keys & Usage Disclaimer
 
-This project integrates with the following public APIs. ** Important Notes:** All API keys used in this project are intended for **educational and demo** purposes only. If you plan to fork, clone, or reuse this project, please register **your own API keys** from the respective services
+This project integrates with the following public APIs. **Important Notes:** All API keys used in this project are intended for **educational and demo** purposes only. If you plan to fork, clone, or reuse this project, please register **your own API keys** from the respective services
 
 - [Visual Crossing Weather API](https://www.visualcrossing.com/)
 - [Giphy API](https://giphy.com/api/)
